@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Violation Detection System - Enhanced</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --gray: #6b7280;
+            --gray-light: #e5e7eb;
+            --gray-dark: #374151;
+            --white: #ffffff;
+            --black: #111827;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--black);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 5px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            margin: 0 5px;
+            border-radius: 10px;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-tab.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid var(--gray-light);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--gray-light);
+            border-radius: 15px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #f0f9ff, #ffffff);
+            transform: scale(1.02);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #eff6ff, #ffffff);
+            transform: scale(1.05);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .violations-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .violations-table th,
+        .violations-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .violations-table th {
+            background: var(--gray-light);
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .violations-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .violation-type {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .violation-type.helmet_violation {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .violation-type.red_light_jump {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .violation-type.triple_riding {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .violation-type.mobile_phone_use {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .deletion-card {
+            background: #f8fafc;
+            border: 1px solid var(--gray-light);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .deletion-card.danger-zone {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .deletion-card h4 {
+            color: var(--black);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .deletion-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .violation-types-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .violation-type-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid var(--gray-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .violation-type-checkbox:hover {
+            background: #f0f9ff;
+            border-color: var(--primary);
+        }
+
+        .violation-type-checkbox input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .date-range-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        .confirmation-input {
+            margin-bottom: 15px;
+        }
+
+        .confirmation-input label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            color: var(--primary);
+        }
+
+        .loading i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: var(--white);
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: var(--transition);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        .notification.info {
+            background: var(--info);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .nav-tab {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .date-range-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .violation-types-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-traffic-light"></i> Traffic Violation Detection System</h1>
+            <p>Advanced AI-powered monitoring with data management capabilities</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('dashboard')">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </button>
+            <button class="nav-tab" onclick="showTab('detection')">
+                <i class="fas fa-video"></i> Detection
+            </button>
+            <button class="nav-tab" onclick="showTab('violations')">
+                <i class="fas fa-exclamation-triangle"></i> Violations
+            </button>
+            <button class="nav-tab" onclick="showTab('data-management')">
+                <i class="fas fa-database"></i> Data Management
+            </button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        System Statistics
+                    </div>
+                    <button class="btn btn-primary" onclick="loadStats()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalViolations">-</div>
+                        <div class="stat-label">Total Violations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="recentViolations">-</div>
+                        <div class="stat-label">Last 24h</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="violationTypes">-</div>
+                        <div class="stat-label">Violation Types</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="systemStatus">Online</div>
+                        <div class="stat-label">System Status</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detection Tab -->
+        <div id="detection" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-video"></i>
+                        Video Processing
+                    </div>
+                </div>
+                <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">Click to upload or drag & drop</div>
+                    <div class="upload-subtext">Supports MP4, AVI, MOV, and image files</div>
+                    <input type="file" id="fileInput" accept="video/*,image/*" style="display: none;" onchange="handleFileSelect(event)">
+                </div>
+                <div id="processingStatus"></div>
+            </div>
+        </div>
+
+        <!-- Violations Tab -->
+        <div id="violations" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Recent Violations
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" onclick="loadViolations()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAllViolations()" id="clearAllBtn">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="violations-table-container">
+                    <table class="violations-table" id="violationsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Timestamp</th>
+                                <th>Confidence</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="violationsTableBody">
+                            <!-- Violations will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Management Tab -->
+        <div id="data-management" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-database"></i>
+                        Data Management
+                    </div>
+                </div>
+                
+                <!-- Data Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="dataTotalViolations">-</div>
+                        <div class="stat-label">Total Violations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="dataRecentViolations">-</div>
+                        <div class="stat-label">Last 24h</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="dataViolationTypes">-</div>
+                        <div class="stat-label">Violation Types</div>
+                    </div>
+                </div>
+
+                <!-- Delete by Type -->
+                <div class="deletion-card">
+                    <h4><i class="fas fa-filter"></i> Delete by Violation Type</h4>
+                    <p>Select specific violation types to delete from the database</p>
+                    <div class="violation-types-list" id="violationTypesList">
+                        <!-- Violation types will be loaded here -->
+                    </div>
+                    <button class="btn btn-danger" id="deleteByTypeBtn" disabled onclick="deleteByType()">
+                        <i class="fas fa-trash"></i> Delete Selected Types
+                    </button>
+                </div>
+
+                <!-- Delete by Date Range -->
+                <div class="deletion-card">
+                    <h4><i class="fas fa-calendar"></i> Delete by Date Range</h4>
+                    <p>Delete violations within a specific time period</p>
+                    <div class="date-range-inputs">
+                        <div class="input-group">
+                            <label>Start Date</label>
+                            <input type="datetime-local" id="startDate" class="form-input">
+                        </div>
+                        <div class="input-group">
+                            <label>End Date</label>
+                            <input type="datetime-local" id="endDate" class="form-input">
+                        </div>
+                    </div>
+                    <button class="btn btn-warning" onclick="deleteByDateRange()">
+                        <i class="fas fa-calendar-times"></i> Delete by Date Range
+                    </button>
+                </div>
+
+                <!-- Delete All -->
+                <div class="deletion-card danger-zone">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Delete All Data</h4>
+                    <p>⚠️ This will permanently delete ALL violation data and cannot be undone!</p>
+                    <div class="confirmation-input">
+                        <label>
+                            <input type="checkbox" id="confirmDeleteAll" onchange="toggleDeleteAll()">
+                            I understand this action cannot be undone
+                        </label>
+                    </div>
+                    <button class="btn btn-danger" id="deleteAllBtn" disabled onclick="deleteAllData()">
+                        <i class="fas fa-bomb"></i> Delete All Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let isProcessing = false;
+        let selectedViolationTypes = new Set();
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        async function initializeApp() {
+            await loadStats();
+            await loadViolations();
+            await loadViolationTypes();
+            setupDragAndDrop();
+        }
+
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+            
+            // Load data for specific tabs
+            if (tabName === 'data-management') {
+                loadDataManagementStats();
+            }
+        }
+
+        // Setup drag and drop functionality
+        function setupDragAndDrop() {
+            const uploadArea = document.getElementById('uploadArea');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload(files[0]);
+                }
+            });
+        }
+
+        // Handle file selection
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                handleFileUpload(file);
+            }
+        }
+
+        // Handle file upload
+        async function handleFileUpload(file) {
+            if (isProcessing) {
+                showNotification('Please stop current processing before uploading a new file', 'warning');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            showNotification('Uploading and processing file...', 'info');
+            document.getElementById('processingStatus').innerHTML = `
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <div style="margin-top: 10px;">Processing: ${file.name}</div>
+                </div>
+            `;
+            isProcessing = true;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/detect`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`File processed successfully! Detected ${result.violations_detected} violations.`, 'success');
+                    await loadViolations();
+                    await loadStats();
+                } else {
+                    showNotification(`Error: ${result.detail}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Error processing file: ${error.message}`, 'error');
+            } finally {
+                document.getElementById('processingStatus').innerHTML = '';
+                isProcessing = false;
+            }
+        }
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                const stats = await response.json();
+                
+                document.getElementById('totalViolations').textContent = stats.total_violations || 0;
+                document.getElementById('recentViolations').textContent = stats.recent_violations_24h || 0;
+                document.getElementById('violationTypes').textContent = Object.keys(stats.violations_by_type || {}).length;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                showNotification('Error loading statistics', 'error');
+            }
+        }
+
+        // Load violations
+        async function loadViolations() {
+            try {
+                const response = await fetch(`${API_BASE}/api/violations?limit=50`);
+                const data = await response.json();
+                
+                const tbody = document.getElementById('violationsTableBody');
+                tbody.innerHTML = '';
+                
+                if (data.violations && data.violations.length > 0) {
+                    data.violations.forEach(violation => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${violation.id}</td>
+                            <td><span class="violation-type ${violation.violation_type}">${violation.violation_type.replace('_', ' ')}</span></td>
+                            <td>${new Date(violation.timestamp).toLocaleString()}</td>
+                            <td>${(violation.confidence * 100).toFixed(1)}%</td>
+                            <td>${violation.location || 'Unknown'}</td>
+                            <td>
+                                <button class="btn btn-danger" onclick="deleteViolation(${violation.id})" style="padding: 5px 10px; font-size: 0.8rem;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--gray);">No violations found</td></tr>';
+                }
+            } catch (error) {
+                console.error('Error loading violations:', error);
+                showNotification('Error loading violations', 'error');
+            }
+        }
+
+        // Load violation types
+        async function loadViolationTypes() {
+            try {
+                const response = await fetch(`${API_BASE}/api/violation-types`);
+                const data = await response.json();
+                
+                const container = document.getElementById('violationTypesList');
+                container.innerHTML = '';
+                
+                if (data.violation_types && data.violation_types.length > 0) {
+                    data.violation_types.forEach(type => {
+                        const checkbox = document.createElement('div');
+                        checkbox.className = 'violation-type-checkbox';
+                        checkbox.innerHTML = `
+                            <input type="checkbox" id="type-${type}" value="${type}" onchange="toggleViolationType('${type}')">
+                            <label for="type-${type}">${type.replace('_', ' ')}</label>
+                        `;
+                        container.appendChild(checkbox);
+                    });
+                } else {
+                    container.innerHTML = '<p style="color: var(--gray); text-align: center;">No violation types found</p>';
+                }
+            } catch (error) {
+                console.error('Error loading violation types:', error);
+                showNotification('Error loading violation types', 'error');
+            }
+        }
+
+        // Load data management statistics
+        async function loadDataManagementStats() {
+            await loadStats();
+            document.getElementById('dataTotalViolations').textContent = document.getElementById('totalViolations').textContent;
+            document.getElementById('dataRecentViolations').textContent = document.getElementById('recentViolations').textContent;
+            document.getElementById('dataViolationTypes').textContent = document.getElementById('violationTypes').textContent;
+        }
+
+        // Toggle violation type selection
+        function toggleViolationType(type) {
+            const checkbox = document.getElementById(`type-${type}`);
+            if (checkbox.checked) {
+                selectedViolationTypes.add(type);
+            } else {
+                selectedViolationTypes.delete(type);
+            }
+            
+            const deleteBtn = document.getElementById('deleteByTypeBtn');
+            deleteBtn.disabled = selectedViolationTypes.size === 0;
+        }
+
+        // Delete violations by type
+        async function deleteByType() {
+            if (selectedViolationTypes.size === 0) {
+                showNotification('Please select at least one violation type', 'warning');
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to delete all violations of the selected types? This action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/violations/delete-by-type`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(Array.from(selectedViolationTypes))
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`Successfully deleted ${result.deleted_count} violations`, 'success');
+                    selectedViolationTypes.clear();
+                    document.querySelectorAll('#violationTypesList input[type="checkbox"]').forEach(cb => cb.checked = false);
+                    document.getElementById('deleteByTypeBtn').disabled = true;
+                    await loadStats();
+                    await loadViolations();
+                } else {
+                    showNotification(`Error: ${result.detail}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting violations by type:', error);
+                showNotification('Error deleting violations', 'error');
+            }
+        }
+
+        // Delete violations by date range
+        async function deleteByDateRange() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+
+            if (!startDate || !endDate) {
+                showNotification('Please select both start and end dates', 'warning');
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to delete all violations between ${startDate} and ${endDate}? This action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/violations/delete-by-date-range?start_date=${startDate}&end_date=${endDate}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`Successfully deleted ${result.deleted_count} violations`, 'success');
+                    document.getElementById('startDate').value = '';
+                    document.getElementById('endDate').value = '';
+                    await loadStats();
+                    await loadViolations();
+                } else {
+                    showNotification(`Error: ${result.detail}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting violations by date range:', error);
+                showNotification('Error deleting violations', 'error');
+            }
+        }
+
+        // Toggle delete all button
+        function toggleDeleteAll() {
+            const checkbox = document.getElementById('confirmDeleteAll');
+            const deleteBtn = document.getElementById('deleteAllBtn');
+            deleteBtn.disabled = !checkbox.checked;
+        }
+
+        // Delete all violations
+        async function deleteAllData() {
+            if (!confirm('⚠️ WARNING: This will permanently delete ALL violation data! This action cannot be undone. Are you absolutely sure?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/violations/delete-all`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`Successfully deleted all ${result.deleted_count} violations`, 'success');
+                    document.getElementById('confirmDeleteAll').checked = false;
+                    document.getElementById('deleteAllBtn').disabled = true;
+                    await loadStats();
+                    await loadViolations();
+                } else {
+                    showNotification(`Error: ${result.detail}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting all violations:', error);
+                showNotification('Error deleting all violations', 'error');
+            }
+        }
+
+        // Delete individual violation
+        async function deleteViolation(violationId) {
+            if (!confirm(`Are you sure you want to delete violation ${violationId}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/violations/${violationId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`Successfully deleted violation ${violationId}`, 'success');
+                    await loadStats();
+                    await loadViolations();
+                } else {
+                    showNotification(`Error: ${result.detail}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting violation:', error);
+                showNotification('Error deleting violation', 'error');
+            }
+        }
+
+        // Clear all violations
+        async function clearAllViolations() {
+            if (!confirm('⚠️ Are you sure you want to delete ALL violations? This action cannot be undone!')) {
+                return;
+            }
+
+            // Show loading state
+            const clearBtn = document.getElementById('clearAllBtn');
+            const originalText = clearBtn.innerHTML;
+            clearBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Clearing...';
+            clearBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/violations/delete-all`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`Successfully deleted all ${result.deleted_count} violations`, 'success');
+                    await loadStats();
+                    await loadViolations();
+                } else {
+                    showNotification(`Error: ${result.detail}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error clearing all violations:', error);
+                showNotification('Error clearing all violations', 'error');
+            } finally {
+                // Restore button state
+                clearBtn.innerHTML = originalText;
+                clearBtn.disabled = false;
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
